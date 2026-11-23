@@ -1,0 +1,33 @@
+unused-sensitive-wifi-name
+unused-sensitive-wifi-password
+unused-sensitive-server
+unused-sensitive-device-id
+unused-sensitive-key
+unused-sensitive-secret
+32
+16
+0
+0
+217
+1234567
+12345
+216
+unused
+2026-11-23 12:00:00
+242
+188
+241
+187
+218
+217
+unused
+unused
+unused
+unused
+unused
+unused
+unused-sensitive-service-token
+unused-sensitive-device-password
+unused
+11 1000 2000 3000 4000 5000 6000 7000 8000 9000 10000 27343 12000
+2026-11-22 10:00:00 1000000

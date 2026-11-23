@@ -1,0 +1,62 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Підключення ElectroS EV Charger",
+        "description": "Введіть локальну IP-адресу або ім’я вузла зарядного пристрою.",
+        "data": { "host": "Адреса або ім’я вузла" }
+      }
+    },
+    "error": { "cannot_connect": "Не вдалося підключитися до WebSocket зарядного пристрою." },
+    "abort": { "already_configured": "Цей зарядний пристрій уже налаштовано." }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Зміна налаштувань ElectroS EV Charger",
+        "description": "Змініть локальну IP-адресу або ім’я вузла зарядного пристрою.",
+        "data": { "host": "Адреса або ім’я вузла" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Не вдалося підключитися до WebSocket зарядного пристрою.",
+      "already_configured": "Цей зарядний пристрій уже налаштовано."
+    }
+  },
+  "device": {
+    "charger": { "name": "Зарядний пристрій ElectroS" }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Стан заряджання",
+        "state": {
+          "waiting_for_vehicle": "Очікування автомобіля",
+          "connected_not_charging": "Підключено, заряджання не виконується",
+          "charging": "Заряджання",
+          "charging_error": "Помилка заряджання",
+          "charging_prohibited": "Заряджання заборонено",
+          "input_voltage_too_low": "Занизька вхідна напруга",
+          "communication_error": "Помилка зв’язку",
+          "leakage_detected": "Виявлено витік струму",
+          "overcurrent": "Надмірний струм",
+          "diode_protection_error": "Помилка діодного захисту",
+          "unknown": "Невідомий стан"
+        }
+      },
+      "grid_voltage": { "name": "Напруга мережі" },
+      "actual_current": { "name": "Фактичний струм" },
+      "configured_current": { "name": "Встановлений струм" },
+      "max_current": { "name": "Максимально дозволений струм" },
+      "power_kw": { "name": "Потужність" },
+      "energy_kwh": { "name": "Енергія за сесію" },
+      "energy_this_month": { "name": "Споживання електроенергії" },
+      "max_grid_voltage": { "name": "Максимальна напруга мережі" },
+      "min_grid_voltage": { "name": "Мінімальна напруга мережі" },
+      "average_grid_voltage": { "name": "Середня напруга мережі" },
+      "max_neutral_voltage": { "name": "Максимальна напруга нейтралі" },
+      "min_neutral_voltage": { "name": "Мінімальна напруга нейтралі" },
+      "average_neutral_voltage": { "name": "Середня напруга нейтралі" }
+    }
+  }
+}

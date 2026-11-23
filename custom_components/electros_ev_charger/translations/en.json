@@ -1,0 +1,62 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect ElectroS EV Charger",
+        "description": "Enter the charger's local IP address or hostname.",
+        "data": { "host": "Host or IP address" }
+      }
+    },
+    "error": { "cannot_connect": "Could not connect to the charger's WebSocket endpoint." },
+    "abort": { "already_configured": "This charger is already configured." }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Reconfigure ElectroS EV Charger",
+        "description": "Update the charger's local IP address or hostname.",
+        "data": { "host": "Host or IP address" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the charger's WebSocket endpoint.",
+      "already_configured": "This charger is already configured."
+    }
+  },
+  "device": {
+    "charger": { "name": "ElectroS EV Charger" }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Charging status",
+        "state": {
+          "waiting_for_vehicle": "Waiting for vehicle",
+          "connected_not_charging": "Connected, not charging",
+          "charging": "Charging",
+          "charging_error": "Charging error",
+          "charging_prohibited": "Charging prohibited",
+          "input_voltage_too_low": "Input voltage too low",
+          "communication_error": "Communication error",
+          "leakage_detected": "Leakage detected",
+          "overcurrent": "Overcurrent",
+          "diode_protection_error": "Diode protection error",
+          "unknown": "Unknown status"
+        }
+      },
+      "grid_voltage": { "name": "Grid voltage" },
+      "actual_current": { "name": "Actual current" },
+      "configured_current": { "name": "Configured current" },
+      "max_current": { "name": "Maximum allowed current" },
+      "power_kw": { "name": "Power" },
+      "energy_kwh": { "name": "Session energy" },
+      "energy_this_month": { "name": "Energy Consumption" },
+      "max_grid_voltage": { "name": "Maximum grid voltage" },
+      "min_grid_voltage": { "name": "Minimum grid voltage" },
+      "average_grid_voltage": { "name": "Average grid voltage" },
+      "max_neutral_voltage": { "name": "Maximum neutral voltage" },
+      "min_neutral_voltage": { "name": "Minimum neutral voltage" },
+      "average_neutral_voltage": { "name": "Average neutral voltage" }
+    }
+  }
+}

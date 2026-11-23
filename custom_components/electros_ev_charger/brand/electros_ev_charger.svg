@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>EV charging station and lightning bolt</title>
+  <desc>Original abstract electric vehicle charging icon in graphite, teal, and electric green.</desc>
+  <circle cx="256" cy="256" r="226" fill="#102226"/>
+  <path d="M350 322v32c0 39 31 70 70 70h10" fill="none" stroke="#22c7ad" stroke-linecap="round" stroke-width="24"/>
+  <rect x="143" y="92" width="208" height="300" rx="40" fill="#17383b" stroke="#22c7ad" stroke-width="14"/>
+  <rect x="177" y="128" width="140" height="82" rx="18" fill="#091719"/>
+  <path d="M270 145h-42l-24 39h34l-12 40 48-54h-34z" fill="#b7f34a"/>
+  <circle cx="247" cy="330" r="15" fill="#b7f34a"/>
+  <rect x="409" y="396" width="46" height="70" rx="15" fill="#22c7ad" transform="rotate(-90 432 431)"/>
+  <path d="M420 411v-18m24 18v-18" stroke="#102226" stroke-linecap="round" stroke-width="9"/>
+</svg>

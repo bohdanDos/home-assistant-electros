@@ -1,0 +1,23 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect ElectroS EV Charger",
+        "description": "Enter the charger's local IP address or hostname.",
+        "data": { "host": "Host or IP address" }
+      }
+    },
+    "error": { "cannot_connect": "Could not connect to the charger's WebSocket endpoint." },
+    "abort": { "already_configured": "This charger is already configured." }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Reconfigure ElectroS EV Charger",
+        "description": "Update the charger's local IP address or hostname.",
+        "data": { "host": "Host or IP address" }
+      }
+    },
+    "error": { "cannot_connect": "Could not connect to the charger's WebSocket endpoint.", "already_configured": "This charger is already configured." }
+  }
+}

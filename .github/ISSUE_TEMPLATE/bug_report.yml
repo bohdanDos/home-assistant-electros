@@ -1,0 +1,52 @@
+name: Bug report
+description: Report a reproducible issue with the ElectroS EV Charger integration.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Do not paste raw WebSocket frames, Wi-Fi credentials, passwords, device
+        identifiers, or server configuration. Remove sensitive values from any logs.
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant Core version
+      placeholder: e.g. 2026.11.0
+    validations:
+      required: true
+  - type: input
+    id: integration_version
+    attributes:
+      label: Integration version
+      placeholder: e.g. 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Charger firmware
+      placeholder: e.g. 1.1.8
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized Home Assistant log excerpt
+      description: Remove hostnames, addresses, credentials, identifiers, and any frame content.
+      render: text
+    validations:
+      required: false

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+.coverage
+.mypy_cache/
+.hacs/
+.storage/
+home-assistant.log*
+secrets.yaml
+.env
