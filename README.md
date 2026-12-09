@@ -24,7 +24,15 @@ Charging telemetry, monthly-index behavior over a year boundary, and meter reset
 
 ## Screenshots
 
-*Screenshot placeholder: a Home Assistant device page and the example dashboard will be added after a privacy-safe capture from a live installation.* See [dashboard examples](docs/dashboard.md) in the meantime.
+### Device overview and live sensors
+
+![ElectroS EV Charger device overview and live sensor values in Home Assistant](docs/screenshots/device-overview.png)
+
+### Voltage diagnostics
+
+<img src="docs/screenshots/diagnostics.png" alt="ElectroS EV Charger voltage diagnostics in Home Assistant" width="600">
+
+See [dashboard examples](docs/dashboard.md) for ready-to-copy Home Assistant cards.
 
 ## Installation
 
