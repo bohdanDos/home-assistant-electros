@@ -6,6 +6,9 @@ WEBSOCKET_PATH = "/ws"
 CONNECT_TIMEOUT = 8
 RECONNECT_DELAY = 5
 ACK = "OK"
+CHARGING_CURRENTS = tuple(range(32, 5, -2))
+COMMAND_START = "start"
+COMMAND_STOP = "stop"
 
 STATUS_CODES = {
     0: "Waiting for vehicle",

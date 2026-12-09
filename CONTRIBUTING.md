@@ -21,7 +21,7 @@ GitHub Actions also runs Hassfest and the HACS integration validator. The packag
 
 - Keep frame parsing in `protocol.py` as pure, deterministic code.
 - Treat fields outside the allow-list as sensitive. Never print/log a raw frame, credentials, or transport exception text.
-- Keep all device communication read-only. `OK` is the protocol acknowledgement; do not add control messages without a separately approved, safety-reviewed change.
+- Keep device writes narrowly scoped and backed by the charger's own local UI protocol. Start/stop is supported; changes to current limits, schedules, hardware maximums, or protection settings require a separately approved, safety-reviewed change.
 - Preserve existing entity unique IDs. A sensor key rename can orphan an existing user's entity and history.
 - Do not mark a counter `total` or `total_increasing` until its reset/monotonic behavior is confirmed on the real device.
 - Add fixtures that contain fake/sanitized secrets for regression tests. Never add a real diagnostic capture without removing credentials, identifiers, and server details.

@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
+from homeassistant.exceptions import HomeAssistantError
 
 import custom_components.electros_ev_charger.coordinator as coordinator_module
 from custom_components.electros_ev_charger.coordinator import ElectroSCoordinator
@@ -49,6 +50,34 @@ async def test_handle_message_acknowledges_and_pushes_only_safe_data() -> None:
     pushed = coordinator.async_set_updated_data.call_args.args[0]
     assert pushed.grid_voltage == 217
     assert "sensitive" not in repr(pushed)
+
+
+@pytest.mark.asyncio
+async def test_charging_commands_match_firmware_protocol() -> None:
+    coordinator = object.__new__(ElectroSCoordinator)
+    coordinator._send_lock = asyncio.Lock()
+    coordinator.data = _frame_for_month(11, 27.343)
+    ws = MagicMock()
+    ws.closed = False
+    ws.send_str = AsyncMock()
+    coordinator._ws = ws
+
+    await coordinator.async_set_charging_enabled(True)
+    await coordinator.async_set_charging_enabled(False)
+
+    assert [call.args[0] for call in ws.send_str.await_args_list] == [
+        "start\n8\n0\n",
+        "stop",
+    ]
+
+
+@pytest.mark.asyncio
+async def test_charging_command_rejects_disconnected_socket() -> None:
+    coordinator = object.__new__(ElectroSCoordinator)
+    coordinator._ws = None
+
+    with pytest.raises(HomeAssistantError, match="not connected"):
+        await coordinator.async_set_charging_enabled(False)
 
 
 def test_monthly_energy_increases_and_idle_readings_are_preserved() -> None:

@@ -7,10 +7,11 @@ An unofficial, open-source Home Assistant custom integration for local ElectroS 
 ## Features
 
 - UI setup with a charger IP address or hostname; supports multiple chargers.
-- Live read-only status, voltage, current, power, session energy, and current-month energy.
+- Live status, voltage, current, power, session energy, and current-month energy.
+- Charging enable/disable switch using the charger's native local commands.
 - Optional voltage statistics are available as disabled-by-default diagnostic entities.
 - Reconnects after disconnects and marks entities unavailable until telemetry returns.
-- Sends only the protocol-required `OK` acknowledgement. It cannot start/stop charging or change settings.
+- Keeps current limits and protection settings read-only.
 - English and Ukrainian Home Assistant UI translations.
 
 ## Requirements and support
@@ -47,9 +48,9 @@ Copy the source files and the `brand/` and `translations/` folders from `custom_
 
 No YAML setup is required. The host can be changed later in the integration's options.
 
-## Sensors
+## Entities
 
-The integration creates 14 sensor entities per charger. Existing unique IDs are retained. Six optional voltage-statistic sensors are diagnostic entities and disabled by default; enable them in the device's entity settings if needed.
+The integration creates 14 sensor entities and one charging switch per charger. Existing sensor unique IDs are retained. Six optional voltage-statistic sensors are diagnostic entities and disabled by default; enable them in the device's entity settings if needed.
 
 | Sensor | Unit | Meaning |
 | --- | --- | --- |
@@ -64,6 +65,10 @@ The integration creates 14 sensor entities per charger. Existing unique IDs are 
 | Maximum/minimum/average grid voltage | V | Optional diagnostic statistics |
 | Maximum/minimum/average neutral voltage | V | Optional diagnostic statistics |
 
+### Charging control
+
+The **Charging** switch allows or prohibits charging. Turning it off sends the firmware's native `stop` command. Turning it on sends the native `start` command with the charging current already reported by the charger; it does not change the configured or hardware maximum current. The switch becomes unavailable when the WebSocket is disconnected or the charger has not reported a valid status/current yet.
+
 ## Energy Dashboard Integration
 
 In **Settings → Dashboards → Energy → Individual devices**, select **ElectroS Energy Consumption** for energy. You can optionally select **ElectroS Power** for power. Both entities belong to the same charger device. Do not also add an Integral helper made from this power sensor to the same Energy Dashboard device; that would count the same charging twice.
@@ -74,7 +79,7 @@ The charger reports its current monthly counter after a restart or reconnection,
 
 Counter retention through charger reboot and the device's exact month boundary/timezone have not been independently verified on a live charging session. A same-month counter decrease is treated as invalid data until the reading catches up or a new month starts. The first reading after a Home Assistant restart has no in-memory prior sample for the short-interval spike check; the native value and monthly index are still validated. Check the meter against the charger after installation and after the first month change.
 
-Voltage, current, and power measurements use Home Assistant `measurement` state classes. The two energy sensors have no state class: the charger has not been verified to provide a monotonic lifetime counter, and a monthly bucket can reset at a month/year boundary. Neither is advertised as compatible with the Energy Dashboard or long-term energy statistics. No total is synthesized, persisted, or backfilled.
+Voltage, current, and power measurements use Home Assistant `measurement` state classes. Session energy has no state class because its reset semantics are unverified. Current-month energy uses the charger's native monthly reset with Home Assistant's `total` state class and explicit `last_reset`; no lifetime total is synthesized, persisted, or backfilled.
 
 The monthly selector treats the device's month index as 1–12 and selects counter `index - 1`. This matches the supplied sample (index 11 selects November's 27.343 kWh counter); confirm the convention against a live January/December transition. Missing or malformed monthly payloads produce an unknown monthly sensor state rather than a guessed value.
 
@@ -86,7 +91,7 @@ Home Assistant Recorder stores state history for the live power and voltage meas
 
 ## Security and privacy
 
-Some frame fields may contain Wi-Fi credentials, passwords, server configuration, or identifiers. The parser returns only allow-listed numeric/status data and a bounded timestamp. Raw frames, transport exception text, and credentials are never logged or exposed as entities/diagnostics. The only outbound WebSocket application message is `OK` after a received frame.
+Some frame fields may contain Wi-Fi credentials, passwords, server configuration, or identifiers. The parser returns only allow-listed numeric/status data and a bounded timestamp. Raw frames, transport exception text, and credentials are never logged or exposed as entities/diagnostics. The integration sends `OK` after received frames and sends `start`/`stop` only when the Home Assistant charging switch is operated.
 
 ## Troubleshooting
 
@@ -101,15 +106,15 @@ Some frame fields may contain Wi-Fi credentials, passwords, server configuration
 - Only firmware 1.1.8 idle telemetry has been tested on a real charger; active charging telemetry remains to be checked.
 - Field 11 reset semantics and field 31's month-index convention are unconfirmed beyond the supplied sample.
 - Field 32 history is ignored until its record serialization is verified.
-- The integration is intentionally read-only. It does not alter current limits, safety settings, or charging state.
+- Control is limited to charging enable/disable. Current limits, schedules, hardware maximums, and protection settings remain read-only.
 - Older than Home Assistant 2026.3 does not load local custom-integration brand images.
 
 ## Roadmap
 
 - Validate charging/session telemetry and month/year transitions on the device.
 - Publish verified charging history in a safe, useful form if the wire format allows it.
-- Consider carefully scoped start/stop/current-selection controls only after protocol and hardware safety review. Never change the charger's hardware maximum current or protection settings automatically.
-- Explore solar-surplus charging and automations only after safe controls exist.
+- Consider a separately reviewed current-selection entity without ever changing the charger's hardware maximum or protection settings automatically.
+- Explore solar-surplus charging and automations using the charging switch.
 
 ## Development
 

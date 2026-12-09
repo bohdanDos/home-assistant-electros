@@ -57,6 +57,9 @@
       "max_neutral_voltage": { "name": "Maximum neutral voltage" },
       "min_neutral_voltage": { "name": "Minimum neutral voltage" },
       "average_neutral_voltage": { "name": "Average neutral voltage" }
+    },
+    "switch": {
+      "charging_enabled": { "name": "Charging" }
     }
   }
 }

@@ -41,6 +41,8 @@ def test_translations_cover_every_sensor_and_enum_state() -> None:
         assert set(sensors) == expected_sensors
         assert all("name" in sensor for sensor in sensors.values())
         assert set(sensors["status"]["state"]) == expected_statuses
+        assert set(translations["entity"]["switch"]) == {"charging_enabled"}
+        assert translations["entity"]["switch"]["charging_enabled"]["name"]
         assert translations["device"]["charger"]["name"]
 
 
@@ -59,4 +61,3 @@ def test_local_brand_assets_have_home_assistant_sizes() -> None:
         image = (brand_path / image_name).read_bytes()
         assert image.startswith(b"\x89PNG\r\n\x1a\n")
         assert struct.unpack(">II", image[16:24]) == dimensions
-    assert (brand_path / "electros_ev_charger.svg").is_file()

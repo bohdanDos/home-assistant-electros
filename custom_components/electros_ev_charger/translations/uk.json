@@ -57,6 +57,9 @@
       "max_neutral_voltage": { "name": "Максимальна напруга нейтралі" },
       "min_neutral_voltage": { "name": "Мінімальна напруга нейтралі" },
       "average_neutral_voltage": { "name": "Середня напруга нейтралі" }
+    },
+    "switch": {
+      "charging_enabled": { "name": "Заряджання" }
     }
   }
 }

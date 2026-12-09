@@ -7,7 +7,8 @@ body:
   - type: markdown
     attributes:
       value: >-
-        The current integration is read-only. Do not include credentials or raw
+        Charging enable/disable is supported. Current limits, schedules, and
+        protection settings remain read-only. Do not include credentials or raw
         charger frames in a feature request.
   - type: textarea
     id: problem

@@ -4,7 +4,7 @@ The public repository `bohdanDos/home-assistant-electros` exists. No catalog ent
 
 ## Before making the repository public
 
-- [ ] Set the repository description to: **Local Home Assistant integration for ElectroS WiFi EV chargers with real-time monitoring over WebSocket.**
+- [ ] Set the repository description to: **Local Home Assistant integration for ElectroS WiFi EV chargers with real-time monitoring and charging control over WebSocket.**
 - [ ] Add a maintainer to `manifest.json` `codeowners` and GitHub `CODEOWNERS` (do not guess a GitHub username).
 - [ ] Add repository topics: `home-assistant`, `home-assistant-integration`, `hacs`, `electros`, `ev-charger`, `electric-vehicle`, `websocket`, `energy-monitoring`, `smart-home`.
 - [ ] Enable GitHub Issues. Confirm the issue tracker URL in the manifest resolves.

@@ -6,9 +6,10 @@ Notable changes are documented here. This project follows Semantic Versioning; r
 
 ### Added
 
+- Charging enable/disable switch using the firmware's native local WebSocket commands.
 - Read-only sensor for the device-reported energy counter for the current month.
 - English and Ukrainian entity/device translations.
-- Integration icon, high-resolution icon, light/dark horizontal logos, SVG source, and native dashboard examples.
+- Integration icon, high-resolution icon, light/dark horizontal logos, SVG source in `docs/`, and native dashboard examples.
 - GitHub workflows for tests, Ruff, Hassfest, and HACS repository validation.
 
 ### Changed
@@ -18,5 +19,5 @@ Notable changes are documented here. This project follows Semantic Versioning; r
 
 ### Not changed
 
-- WebSocket control commands remain out of scope; only the required `OK` acknowledgement is sent.
+- Current limits, schedules, hardware maximums, and protection settings remain read-only.
 - Current manifest version remains `0.1.0` pending release approval.

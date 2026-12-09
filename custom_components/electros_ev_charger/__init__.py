@@ -8,7 +8,7 @@ from homeassistant.core import HomeAssistant
 
 from .coordinator import ElectroSCoordinator
 
-PLATFORMS: list[Platform] = [Platform.SENSOR]
+PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.SWITCH]
 
 ElectroSConfigEntry = ConfigEntry[ElectroSCoordinator]
 

@@ -19,5 +19,13 @@
       }
     },
     "error": { "cannot_connect": "Could not connect to the charger's WebSocket endpoint.", "already_configured": "This charger is already configured." }
+  },
+  "device": {
+    "charger": { "name": "ElectroS EV Charger" }
+  },
+  "entity": {
+    "switch": {
+      "charging_enabled": { "name": "Charging" }
+    }
   }
 }

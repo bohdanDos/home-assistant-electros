@@ -11,14 +11,23 @@ import time
 from dataclasses import replace
 from datetime import datetime
 
-from aiohttp import ClientError, ClientSession, WSMsgType
+from aiohttp import ClientError, ClientSession, ClientWebSocketResponse, WSMsgType
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.util import dt as dt_util
 
-from .const import ACK, DOMAIN, RECONNECT_DELAY, WEBSOCKET_PATH
+from .const import (
+    ACK,
+    CHARGING_CURRENTS,
+    COMMAND_START,
+    COMMAND_STOP,
+    DOMAIN,
+    RECONNECT_DELAY,
+    WEBSOCKET_PATH,
+)
 from .protocol import ChargerData, parse_frame
 
 _LOGGER = logging.getLogger(__name__)
@@ -118,6 +127,8 @@ class ElectroSCoordinator(DataUpdateCoordinator[ChargerData]):
         self.host = canonical_host(host)
         self.session: ClientSession = async_get_clientsession(hass)
         self._task: asyncio.Task[None] | None = None
+        self._ws: ClientWebSocketResponse | None = None
+        self._send_lock = asyncio.Lock()
         self._stopping = False
         self._energy_month_start: datetime | None = None
         self._energy_last_reset: datetime | None = None
@@ -154,12 +165,17 @@ class ElectroSCoordinator(DataUpdateCoordinator[ChargerData]):
                 async with self.session.ws_connect(
                     websocket_url(self.host), heartbeat=30
                 ) as ws:
+                    self._ws = ws
                     _LOGGER.debug("Connected to ElectroS charger")
-                    async for message in ws:
-                        if message.type in (WSMsgType.TEXT, WSMsgType.BINARY):
-                            await self._handle_message(ws, message.data)
-                        elif message.type in (WSMsgType.CLOSED, WSMsgType.ERROR):
-                            break
+                    try:
+                        async for message in ws:
+                            if message.type in (WSMsgType.TEXT, WSMsgType.BINARY):
+                                await self._handle_message(ws, message.data)
+                            elif message.type in (WSMsgType.CLOSED, WSMsgType.ERROR):
+                                break
+                    finally:
+                        if self._ws is ws:
+                            self._ws = None
             except asyncio.CancelledError:
                 raise
             except (ClientError, OSError, TimeoutError, ValueError):
@@ -175,6 +191,31 @@ class ElectroSCoordinator(DataUpdateCoordinator[ChargerData]):
         if data is not None:
             self.async_set_updated_data(self._validate_monthly_energy(data))
         await ws.send_str(ACK)
+
+    async def async_set_charging_enabled(self, enabled: bool) -> None:
+        """Send the firmware's native start or stop command."""
+        ws = self._ws
+        if ws is None or ws.closed:
+            raise HomeAssistantError("ElectroS charger is not connected")
+
+        if enabled:
+            configured_current = (
+                self.data.configured_current if self.data is not None else None
+            )
+            try:
+                current_index = CHARGING_CURRENTS.index(configured_current)
+            except ValueError as err:
+                raise HomeAssistantError(
+                    "ElectroS charger did not report a supported charging current"
+                ) from err
+            command = f"{COMMAND_START}\n{current_index}\n0\n"
+        else:
+            command = COMMAND_STOP
+
+        async with self._send_lock:
+            if ws is not self._ws or ws.closed:
+                raise HomeAssistantError("ElectroS charger disconnected")
+            await ws.send_str(command)
 
     def _validate_monthly_energy(self, data: ChargerData) -> ChargerData:
         """Reject missing, decreasing, or implausibly fast monthly meter data.
